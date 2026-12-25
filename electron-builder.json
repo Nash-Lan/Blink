@@ -1,0 +1,28 @@
+{
+  "appId": "com.nashlan.blink",
+  "productName": "Blink",
+  "directories": {
+    "app": "desktop",
+    "output": "release"
+  },
+  "files": ["main.cjs", "content.cjs", "package.json"],
+  "extraResources": [
+    { "from": "dist", "to": "web" },
+    { "from": "assets/icon.png", "to": "icon.png" }
+  ],
+  "asar": true,
+  "beforeBuild": "desktop/before-build.cjs",
+  "win": {
+    "target": ["nsis"],
+    "icon": "assets/icon.png",
+    "artifactName": "Blink-${version}-Windows-${arch}-Setup.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": false
+  }
+}

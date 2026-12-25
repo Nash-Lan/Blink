@@ -3,5 +3,5 @@
   "compilerOptions": {
     "strict": true
   },
-  "exclude": ["node_modules", "dist", "web-build", "test-results", "playwright-report"]
+  "exclude": ["node_modules", "dist", "web-build", "release", "test-results", "playwright-report"]
 }

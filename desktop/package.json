@@ -1,0 +1,8 @@
+{
+  "name": "blink-desktop",
+  "productName": "Blink",
+  "version": "0.2.0",
+  "description": "Private, local-first notes and deadlines for Windows 11",
+  "main": "main.cjs",
+  "private": true
+}

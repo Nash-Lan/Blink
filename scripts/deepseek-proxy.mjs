@@ -7,6 +7,7 @@ const upstreamUrl = process.env.BLINK_DEEPSEEK_UPSTREAM_URL ?? 'https://api.deep
 const requiresDeepSeekKey = upstreamUrl.includes('api.deepseek.com');
 const allowedOrigins = new Set(
   (process.env.BLINK_DEEPSEEK_ALLOWED_ORIGINS ?? [
+    'blink://app',
     'http://localhost:8081',
     'http://127.0.0.1:8081',
     'http://localhost:8164',
