@@ -17,14 +17,14 @@ export function Screen({ title, subtitle, onSettings, children }: Props) {
   const [creating, setCreating] = useState(false);
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: palette.background }]}>
-      <View style={styles.header}>
+      <View style={[styles.header, styles.column]}>
         <View style={styles.headerText}>
           <Text style={[styles.title, { color: palette.text }]}>{title}</Text>
           {subtitle ? <Text style={[styles.subtitle, { color: palette.secondaryText }]}>{subtitle}</Text> : null}
         </View>
         {onSettings ? <IconButton name="ellipsis-horizontal-circle" label="Settings" onPress={onSettings} /> : null}
       </View>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, styles.column]} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
       <FloatingAddButton onPress={() => setCreating(true)} />
@@ -34,6 +34,11 @@ export function Screen({ title, subtitle, onSettings, children }: Props) {
 }
 
 const styles = StyleSheet.create({
+  column: {
+    width: '100%',
+    maxWidth: 1040,
+    alignSelf: 'center',
+  },
   safe: {
     flex: 1,
   },
